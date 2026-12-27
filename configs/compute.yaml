@@ -1,0 +1,43 @@
+# KAM³-RAG Compute & Pilot Configuration
+
+colab:
+  session_name: kam3_rag
+  accelerator: T4            # T4 | L4 | A100 | CPU
+  remote_workdir: /content/kam3-rag
+  drive_backup_dir: /content/drive/MyDrive/KAM3-RAG
+  exec_timeout_sec: 0        # Disable 30s idle timeout for downloads/training
+
+models:
+  base_llm: Qwen/Qwen3-4B-Instruct-2507
+  embedding_model: BAAI/bge-small-en-v1.5
+  embedding_query_instruction: "Represent this sentence for searching relevant passages: "
+  quantization:
+    load_in_4bit: true
+    bnb_4bit_quant_type: nf4
+    bnb_4bit_use_double_quant: true
+    bnb_4bit_compute_dtype: float16   # T4 (SM 7.5) uses fp16 natively
+
+lora:
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+
+pilot_defaults:
+  dataset: hotpotqa/hotpot_qa
+  dataset_config: distractor
+  secondary_dataset: framolfese/2WikiMultihopQA
+  pilot_train_size: 3000
+  pilot_val_size: 500
+  pilot_test_size: 500
+  retrieval_top_k: 5
+  embedding_batch_size: 64
+  inference_batch_size: 8
+  max_seq_length: 512
+  smoke_test_seq_length: 512
+  epochs: 2
+  seeds: [42, 43, 44]

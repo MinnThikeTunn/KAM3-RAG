@@ -1,0 +1,29 @@
+# KAM³-RAG Google Colab Compute Dependencies
+# Installed onto Colab VM via: colab install -s kam3_rag -r requirements-colab.txt
+# Note: Preinstalled CUDA-matched torch on Colab is preserved intentionally.
+
+# Core LLM, PEFT & QLoRA
+transformers>=4.51.0
+accelerate>=1.5.0
+peft>=0.15.0
+bitsandbytes>=0.45.0
+datasets>=3.4.0,<4.0.0
+huggingface_hub>=0.30.0
+safetensors>=0.4.5
+sentencepiece>=0.2.0
+
+# Embeddings & Vector Search
+sentence-transformers>=4.0.0
+faiss-cpu>=1.10.0
+
+# Graph Construction & Leiden Community Detection (Knowledge Clustering)
+igraph>=0.11.8
+leidenalg>=0.10.2
+
+# Configuration, Metrics & Utilities
+pyyaml>=6.0.2
+tqdm>=4.66.0
+numpy>=1.26.0
+scipy>=1.13.0
+scikit-learn>=1.5.0
+psutil>=6.0.0

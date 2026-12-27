@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.env
+.ruff_cache/
+.pytest_cache/
+
+# Internal paper-writing drafts (kept locally, excluded from public repo)
+docs/
+
+# Run outputs & raw experiment artifacts (kept locally, excluded from git)
+runs/
+results/*
+!results/experiment_report.md
+!results/summary_tables.csv
+!results/failure_case_analysis.json
+
+# Large datasets, model weights, caches, and checkpoints
+data/raw/
+data/processed/
+data/cache/
+cache/
+checkpoints/
+adapters/
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.faiss
+*.index
+*.parquet
+*.npy
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,422 @@
+{
+  "hotpotqa": {
+    "n_total": 200,
+    "taxonomy_counts": {
+      "retrieval_miss": 39,
+      "multihop_reasoning_error": 28,
+      "span_lexical_near_miss": 30,
+      "correct_em": 92,
+      "partial_wrong_span": 9,
+      "abstention_refusal": 2
+    },
+    "by_route": {
+      "N": {
+        "n": 111,
+        "em": 0.4324,
+        "f1": 0.5671,
+        "ev_recall": 0.8739
+      },
+      "H": {
+        "n": 89,
+        "em": 0.4944,
+        "f1": 0.6411,
+        "ev_recall": 0.8708
+      }
+    },
+    "head_to_head_vs_allot": {
+      "kam3_rag_wins": 16,
+      "allot_wins": 19,
+      "ties": 165
+    },
+    "representative_examples": {
+      "retrieval_miss": [
+        {
+          "qid": "5a7d27f05542995ed0d1660d",
+          "question": "In what country does the director of Shirin in Love, live?",
+          "gold": "Iranian",
+          "pred_kam3_rag": "United States",
+          "route": "N",
+          "ev_recall": 0.5,
+          "f1": 0.0,
+          "pred_allot": "United States",
+          "f1_allot": 0.0,
+          "pred_b1": "United States"
+        },
+        {
+          "qid": "5a838fcd5542992ef85e2305",
+          "question": "Finna Get Loose is a song by Puff Daddy and what American rapper who is also a record and film producer?",
+          "gold": "Pharrell Lanscilo Williams",
+          "pred_kam3_rag": "Pharrell Williams",
+          "route": "H",
+          "ev_recall": 0.5,
+          "f1": 0.8,
+          "pred_allot": "Pharrell Williams",
+          "f1_allot": 0.8,
+          "pred_b1": "Pharrell Williams"
+        },
+        {
+          "qid": "5a7a5cc955429941d65f25d6",
+          "question": "What is the birthday of the author of \"She Walks These Hills\"?",
+          "gold": "February 26, 1948",
+          "pred_kam3_rag": "Sharyn McCrumb was born on May 15, 1943.",
+          "route": "N",
+          "ev_recall": 0.5,
+          "f1": 0.0,
+          "pred_allot": "February 2",
+          "f1_allot": 0.4,
+          "pred_b1": "Sharyn McCrumb was born on March 15, 1943."
+        }
+      ],
+      "multihop_reasoning_error": [
+        {
+          "qid": "5ae81b895542997ec272770c",
+          "question": "The maternal grandmother of Princess Marie C\u00e9cile of Prussia was born in which year ?",
+          "gold": "1876",
+          "pred_kam3_rag": "1856",
+          "route": "N",
+          "ev_recall": 1.0,
+          "f1": 0.0,
+          "pred_allot": "1856",
+          "f1_allot": 0.0,
+          "pred_b1": "1856"
+        },
+        {
+          "qid": "5a7471f655429979e2882955",
+          "question": "Which American main title designer designed sequences for the founder of the Sundance Film Festival?",
+          "gold": "Wayne Fitzgerald",
+          "pred_kam3_rag": "Robert Redford",
+          "route": "N",
+          "ev_recall": 1.0,
+          "f1": 0.0,
+          "pred_allot": "Wayne Fitzgerald",
+          "f1_allot": 1.0,
+          "pred_b1": "Robert Redford"
+        },
+        {
+          "qid": "5a794119554299029c4b5f3c",
+          "question": "Who was born first, Nellee Hooper or Baz Luhrmann?",
+          "gold": "\"Baz\" Luhrmann",
+          "pred_kam3_rag": "Nellee Hooper was born first.",
+          "route": "N",
+          "ev_recall": 1.0,
+          "f1": 0.0,
+          "pred_allot": "Nellee Hooper was born first.",
+          "f1_allot": 0.0,
+          "pred_b1": "Nellee Hooper was born first."
+        }
+      ],
+      "span_lexical_near_miss": [
+        {
+          "qid": "5ab92f1f554299753720f77b",
+          "question": "What profession does 2007 Formula 3 Euro Series and Romain Grosjeanhave in common?",
+          "gold": "driver",
+          "pred_kam3_rag": "racing driver",
+          "route": "H",
+          "ev_recall": 1.0,
+          "f1": 0.6667,
+          "pred_allot": "racing driver",
+          "f1_allot": 0.6667,
+          "pred_b1": "Racing driver"
+        },
+        {
+          "qid": "5a7aa9425542992d025e66e4",
+          "question": "Who passed away first Robert Graves or Dino Buzzati ?",
+          "gold": "Dino Buzzati-Traverso",
+          "pred_kam3_rag": "Dino Buzzati",
+          "route": "H",
+          "ev_recall": 1.0,
+          "f1": 0.5,
+          "pred_allot": "Dino Buzzati",
+          "f1_allot": 0.5,
+          "pred_b1": "Dino Buzzati"
+        },
+        {
+          "qid": "5a890b895542995153361278",
+          "question": "The first person to reach both poles named a glacier after which person?",
+          "gold": "the daughter of Fridtjof Nansen.",
+          "pred_kam3_rag": "Fridtjof Nansen",
+          "route": "H",
+          "ev_recall": 1.0,
+          "f1": 0.6667,
+          "pred_allot": "Fridtjof Nansen",
+          "f1_allot": 0.6667,
+          "pred_b1": "Fridtjof Nansen"
+        }
+      ],
+      "partial_wrong_span": [
+        {
+          "qid": "5a7324205542994cef4bc478",
+          "question": "Who is a poet, Rumi or Farouk El-Baz?",
+          "gold": "Rumi (30 September 1207 \u2013 17 December 1273), was a 13th-century Persian Sunni Muslim poet",
+          "pred_kam3_rag": "Rumi",
+          "route": "H",
+          "ev_recall": 1.0,
+          "f1": 0.1333,
+          "pred_allot": "Rumi",
+          "f1_allot": 0.1333,
+          "pred_b1": "Rumi"
+        },
+        {
+          "qid": "5a871a5e5542996432c5721e",
+          "question": "What character did James Byron Dean play in his final lead role, which earned him his second Academy Award?",
+          "gold": "ranch hand Jett Rink",
+          "pred_kam3_rag": "Jett Rink in \"Giant\" (1956)",
+          "route": "N",
+          "ev_recall": 1.0,
+          "f1": 0.4444,
+          "pred_allot": "Jett Rink in \"Giant\" (1956)",
+          "f1_allot": 0.4444,
+          "pred_b1": "Jett Rink in \"Giant\""
+        },
+        {
+          "qid": "5a776bc855429966f1a36d3a",
+          "question": "What do the Rampur Greyhound and Borzoi have in common?",
+          "gold": "member of the sighthound family",
+          "pred_kam3_rag": "Both the Rampur Greyhound and Borzoi are sighthound breeds.",
+          "route": "N",
+          "ev_recall": 1.0,
+          "f1": 0.1667,
+          "pred_allot": "Both the Rampur Greyhound and Borzoi are sighthound breeds.",
+          "f1_allot": 0.1667,
+          "pred_b1": "Both the Rampur Greyhound and Borzoi are sighthound breeds."
+        }
+      ],
+      "abstention_refusal": [
+        {
+          "qid": "5a85cd295542997175ce202b",
+          "question": "Who was the military commander of the last active ruler of the Ptolemaic Kingdom of Egypt?",
+          "gold": "Athenion",
+          "pred_kam3_rag": "Unknown",
+          "route": "N",
+          "ev_recall": 0.5,
+          "f1": 0.0,
+          "pred_allot": "Unknown",
+          "f1_allot": 0.0,
+          "pred_b1": "Unknown"
+        },
+        {
+          "qid": "5add26075542994ed6169c9c",
+          "question": "What public radio network in New York has allowed Eric Plakun to dis his psychiatric work?",
+          "gold": "WAMC",
+          "pred_kam3_rag": "None of the provided sources indicate that a public radio network in New York has allowed Eric Plakun to disseminate his psychiatric work. There is no connection established",
+          "route": "N",
+          "ev_recall": 0.5,
+          "f1": 0.0,
+          "pred_allot": "None of the provided sources indicate that a public radio network in New York has allowed Eric Plakun to disseminate his psychiatric work. There is no connection established",
+          "f1_allot": 0.0,
+          "pred_b1": "None of the provided sources indicate that a public radio network in New York has allowed Eric Plakun to disseminate his psychiatric work. There is no connection established"
+        }
+      ]
+    }
+  },
+  "2wikimultihopqa": {
+    "n_total": 200,
+    "taxonomy_counts": {
+      "abstention_refusal": 27,
+      "span_lexical_near_miss": 19,
+      "correct_em": 61,
+      "retrieval_miss": 71,
+      "multihop_reasoning_error": 20,
+      "partial_wrong_span": 2
+    },
+    "by_route": {
+      "N": {
+        "n": 115,
+        "em": 0.2609,
+        "f1": 0.3878,
+        "ev_recall": 0.6739
+      },
+      "H": {
+        "n": 85,
+        "em": 0.3647,
+        "f1": 0.4478,
+        "ev_recall": 0.7235
+      }
+    },
+    "head_to_head_vs_allot": {
+      "kam3_rag_wins": 21,
+      "allot_wins": 13,
+      "ties": 166
+    },
+    "representative_examples": {
+      "abstention_refusal": [
+        {
+          "qid": "d15be72e0bdd11eba7f7acde48001122",
+          "question": "Where was the place of death of William De Warenne, 2Nd Earl Of Surrey's father?",
+          "gold": "Lewes",
+          "pred_kam3_rag": "Unknown",
+          "route": "N",
+          "ev_recall": 1.0,
+          "f1": 0.0,
+          "pred_allot": "1138",
+          "f1_allot": 0.0,
+          "pred_b1": ""
+        },
+        {
+          "qid": "4ed186f00bde11eba7f7acde48001122",
+          "question": "Where was the husband of Dobrodeia Of Kiev born?",
+          "gold": "Macedonia",
+          "pred_kam3_rag": "Unknown",
+          "route": "N",
+          "ev_recall": 0.5,
+          "f1": 0.0,
+          "pred_allot": "Kiev",
+          "f1_allot": 0.0,
+          "pred_b1": ""
+        },
+        {
+          "qid": "01ad79ba0bde11eba7f7acde48001122",
+          "question": "Where was the place of death of Mieszko Ii Lambert's father?",
+          "gold": "Gniezno",
+          "pred_kam3_rag": "Unknown",
+          "route": "N",
+          "ev_recall": 0.5,
+          "f1": 0.0,
+          "pred_allot": "Unknown",
+          "f1_allot": 0.0,
+          "pred_b1": ""
+        }
+      ],
+      "span_lexical_near_miss": [
+        {
+          "qid": "4fc1ee580bdc11eba7f7acde48001122",
+          "question": "Where was the wife of Ernest Simpson born?",
+          "gold": "Baltimore",
+          "pred_kam3_rag": "Born in Baltimore, Maryland.",
+          "route": "N",
+          "ev_recall": 1.0,
+          "f1": 0.4,
+          "pred_allot": "Born in Baltimore, Maryland.",
+          "f1_allot": 0.4,
+          "pred_b1": ""
+        },
+        {
+          "qid": "07630b680bde11eba7f7acde48001122",
+          "question": "What is the place of birth of Ibrahim Ibn Muhammad's mother?",
+          "gold": "Egypt",
+          "pred_kam3_rag": "Alexandria, Egypt",
+          "route": "N",
+          "ev_recall": 1.0,
+          "f1": 0.6667,
+          "pred_allot": "Alexandria, Egypt",
+          "f1_allot": 0.6667,
+          "pred_b1": ""
+        },
+        {
+          "qid": "342455c60bde11eba7f7acde48001122",
+          "question": "What nationality is the founder of Mittal Steel Company?",
+          "gold": "India",
+          "pred_kam3_rag": "Indian",
+          "route": "H",
+          "ev_recall": 1.0,
+          "f1": 0.0,
+          "pred_allot": "Indian",
+          "f1_allot": 0.0,
+          "pred_b1": ""
+        }
+      ],
+      "retrieval_miss": [
+        {
+          "qid": "0c0a8c72088c11ebbd6fac1f6bf848b6",
+          "question": "Which film has the director died earlier, Tiger On Beat or The Hound Of Silver Creek?",
+          "gold": "The Hound Of Silver Creek",
+          "pred_kam3_rag": "The Hound of Silver Creek (1928) \u2013 director Stuart Paton died in 1978.",
+          "route": "N",
+          "ev_recall": 0.5,
+          "f1": 0.5,
+          "pred_allot": "The Hound of Silver Creek (1928) \u2013 director Stuart Paton died in 1978.",
+          "f1_allot": 0.5,
+          "pred_b1": ""
+        },
+        {
+          "qid": "702c4fee0baf11ebab90acde48001122",
+          "question": "Who is the paternal grandfather of Salomon Iii?",
+          "gold": "Yohannes II",
+          "pred_kam3_rag": "Tekle Haymanot II",
+          "route": "H",
+          "ev_recall": 0.5,
+          "f1": 0.4,
+          "pred_allot": "Tekle Haymanot II",
+          "f1_allot": 0.4,
+          "pred_b1": ""
+        },
+        {
+          "qid": "576f3e2b08e511ebbda4ac1f6bf848b6",
+          "question": "Which film has the director who was born later, Red Planet Mars or Call Her Savage?",
+          "gold": "Red Planet Mars",
+          "pred_kam3_rag": "Call Her Savage",
+          "route": "N",
+          "ev_recall": 0.5,
+          "f1": 0.0,
+          "pred_allot": "Call Her Savage",
+          "f1_allot": 0.0,
+          "pred_b1": ""
+        }
+      ],
+      "multihop_reasoning_error": [
+        {
+          "qid": "aed7dc2d087111ebbd63ac1f6bf848b6",
+          "question": "Did Sarah Baker (Painter) and Gabor Boritt have the same nationality?",
+          "gold": "yes",
+          "pred_kam3_rag": "no",
+          "route": "H",
+          "ev_recall": 1.0,
+          "f1": 0.0,
+          "pred_allot": "No",
+          "f1_allot": 0.0,
+          "pred_b1": ""
+        },
+        {
+          "qid": "5ffc64b608fc11ebbdadac1f6bf848b6",
+          "question": "Who was born later, Brad Hendricks or Daniel Paul?",
+          "gold": "Brad Hendricks",
+          "pred_kam3_rag": "Daniel Paul",
+          "route": "H",
+          "ev_recall": 1.0,
+          "f1": 0.0,
+          "pred_allot": "Brad Hendricks was born later than Daniel Paul.",
+          "f1_allot": 0.4,
+          "pred_b1": ""
+        },
+        {
+          "qid": "2aac6b83085011ebbd56ac1f6bf848b6",
+          "question": "Are both airports, Warnervale Airport and Ballarat Airport, located in the same country?",
+          "gold": "yes",
+          "pred_kam3_rag": "no",
+          "route": "H",
+          "ev_recall": 1.0,
+          "f1": 0.0,
+          "pred_allot": "no",
+          "f1_allot": 0.0,
+          "pred_b1": ""
+        }
+      ],
+      "partial_wrong_span": [
+        {
+          "qid": "1851c6f40bb011ebab90acde48001122",
+          "question": "Who is Louis D'Armagnac, Duke Of Nemours's paternal grandfather?",
+          "gold": "Bernard d'Armagnac, Count of Pardiac",
+          "pred_kam3_rag": "Jacques d'Armagnac, Duke of Nemours",
+          "route": "N",
+          "ev_recall": 1.0,
+          "f1": 0.4,
+          "pred_allot": "Jacques d'Armagnac, Duke of Nemours",
+          "f1_allot": 0.4,
+          "pred_b1": ""
+        },
+        {
+          "qid": "70394ce40baf11ebab90acde48001122",
+          "question": "Who is the paternal grandfather of Charles Edmonstone?",
+          "gold": "Archibald Edmonstone, 10th of Duntreath",
+          "pred_kam3_rag": "Archibald Campbell",
+          "route": "H",
+          "ev_recall": 1.0,
+          "f1": 0.2857,
+          "pred_allot": "Sir Archibald Edmonstone, 1st Baronet",
+          "f1_allot": 0.4,
+          "pred_b1": ""
+        }
+      ]
+    }
+  }
+}

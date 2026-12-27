@@ -1,0 +1,127 @@
+# KAM³-RAG Frozen Experimental Configuration
+
+experiment:
+  name: kam3_rag_benchmark
+  seeds: [42, 43, 44]
+  primary_seed: 42
+  primary_dataset: hotpotqa
+  secondary_dataset: 2wikimultihopqa
+
+models:
+  base_llm: Qwen/Qwen3-4B-Instruct-2507
+  embedding_model: BAAI/bge-small-en-v1.5
+  embedding_query_instruction: "Represent this sentence for searching relevant passages: "
+  quantization:
+    load_in_4bit: true
+    bnb_4bit_quant_type: nf4
+    bnb_4bit_use_double_quant: true
+    bnb_4bit_compute_dtype: float16
+  generation:
+    max_new_tokens: 32
+    deterministic: true
+    batch_size: 8
+    system_prompt: >-
+      You are a precise question-answering assistant.
+      Give ONLY the exact short answer (a name, date, yes/no, or short phrase).
+      Do not write full sentences or explanations.
+
+corpus:
+  # Number of unique context paragraphs sampled per dataset (strictly from corpus,
+  # deterministic seed, ensuring all eval supporting paragraphs are indexed for fair RAG).
+  max_train_context_questions: 1200
+  max_corpus_units: 6000
+  min_sentence_len: 15
+  retrieval_top_k: 5
+  embedding_batch_size: 64
+
+evaluation:
+  # Consistent deterministic subsets sized for reproducible Colab T4 multi-seed benchmarking
+  hotpotqa_val_size: 200
+  hotpotqa_test_size: 200
+  wiki2_val_size: 150
+  wiki2_test_size: 200
+  pilot_val_size: 60
+
+clustering:
+  # Knowledge clustering: w_ij = alpha * S_semantic + beta * S_entity + gamma * S_dependency
+  alpha_semantic: 0.50
+  beta_entity: 0.30
+  gamma_dependency: 0.20
+  knn_k: 12
+  min_edge_weight: 0.35
+  semantic_threshold: 0.45
+  leiden_resolution: 2.5
+  kmeans_target_cluster_size: 8
+
+factors:
+  # Six-factor evaluation parameters
+  reuse_mu: 2.0
+  observation_window_T: 1.0
+  volatility_delta_t: 1.0
+  # Default starting weights (sum to 1.0); tuned strictly on val split before test
+  weights:
+    reusability: 0.25
+    cohesion: 0.15
+    stability: 0.15
+    volatility: 0.15
+    traceability: 0.15
+    change_impact: 0.15
+  cluster_aggregation:
+    reusability: weighted_mean
+    cohesion: graph_density
+    stability: weighted_mean
+    volatility: p80
+    traceability: p80_req
+    change_impact: p80
+
+allocation:
+  # Stage 2 budget & frozen val-tuned thresholds (zero test access)
+  parametric_budget_ratio: 0.35
+  theta_internalize: 0.32
+  theta_hybrid_trace: 0.45
+  theta_hybrid_vol: 0.35
+  exception_delta: 0.15
+  exception_vol_threshold: 0.50
+  exception_impact_threshold: 0.65
+  exception_trace_threshold: 0.70
+  cluster_consistency_penalty: 0.05
+
+internalization:
+  # Parametric internalization: QLoRA hyperparameters (custom PyTorch loop)
+  lora_r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+  learning_rate: 1.0e-4
+  weight_decay: 0.01
+  epochs: 2
+  batch_size: 4
+  grad_accum_steps: 2
+  max_seq_length: 512
+  max_train_examples: 500
+  examples_per_unit: 1
+  train_qa_mix_ratio: 0.70
+
+validation:
+  # Adapter validation: acceptance criteria (evaluated on val / retention probes)
+  tau_new_min_f1: 0.10
+  epsilon_max_regression: 0.05
+  max_train_time_sec: 900.0
+  n_acquisition_probes: 40
+  n_retention_probes: 40
+
+updates:
+  # Controlled simulated longitudinal update benchmark (t = 0, 1, 2, 3)
+  num_steps: 3
+  changes_per_step: 15
+  retention_eval_size: 60
+  target_updated_eval_size: 45
+
+utility:
+  # Multi-objective lifecycle utility weights
+  alpha_quality: 0.40
+  beta_freshness: 0.25
+  gamma_traceability: 0.10
+  lambda_infer_cost: 0.10
+  lambda_adapt_cost: 0.08
+  lambda_maint_cost: 0.07
