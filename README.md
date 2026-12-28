@@ -13,6 +13,13 @@
 
 ## Architecture
 
+<p align="center">
+  <img src="paper_figures/fig1_architecture.png" alt="KAM³-RAG Architecture" width="100%">
+</p>
+
+<details>
+<summary>Text diagram</summary>
+
 ```text
 Offline Ingestion & Allocation                       Online Query Routing
 ──────────────────────────────                       ────────────────────
@@ -34,6 +41,8 @@ Documents -> Units -> Knowledge Clustering           User Query -> Top-k Retriev
                  |                     (acq / retention / time)
                  +---------> Allocation Registry <---------+
 ```
+
+</details>
 
 ---
 
